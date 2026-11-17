@@ -101,7 +101,7 @@ export const getInsightsExams = unstable_cache(
     }
   },
   ["insights-exams"],
-  { revalidate: 3600 }
+  { revalidate: 86400 }
 );
 
 export const getMostFailedConcepts = unstable_cache(
@@ -153,7 +153,7 @@ export const getMostFailedConcepts = unstable_cache(
     }
   },
   ["most-failed-concepts"],
-  { revalidate: 3600 }
+  { revalidate: 86400 }
 );
 
 export const getHardestTopics = unstable_cache(
@@ -214,7 +214,7 @@ export const getHardestTopics = unstable_cache(
     }
   },
   ["hardest-topics"],
-  { revalidate: 3600 }
+  { revalidate: 86400 }
 );
 
 export const getTotalPracticeSessions = unstable_cache(
@@ -244,7 +244,7 @@ export const getTotalPracticeSessions = unstable_cache(
     }
   },
   ["total-practice-sessions"],
-  { revalidate: 3600 }
+  { revalidate: 86400 }
 );
 
 export function getDomainSubject(

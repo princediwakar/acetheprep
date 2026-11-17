@@ -80,6 +80,42 @@ const nextConfig = {
 		},
 	  ];
 	},
+	async headers() {
+	  return [
+		{
+		  // Instruct Vercel Edge CDN to serve static/ISR public routes directly from global edge memory (0 Read Units)
+		  source: "/:path((?:q|practice|insights|tools|compare|blog|quizzes|quiz)(?:/.*)?)",
+		  headers: [
+			{
+			  key: "Vercel-CDN-Cache-Control",
+			  value: "public, s-maxage=86400, stale-while-revalidate=604800",
+			},
+			{
+			  key: "CDN-Cache-Control",
+			  value: "public, s-maxage=86400, stale-while-revalidate=604800",
+			},
+			{
+			  key: "Cache-Control",
+			  value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+			},
+		  ],
+		},
+		{
+		  // Cache discovery metadata files at the Edge
+		  source: "/:path(sitemap.*|robots\\.txt|llms\\.txt|llms-full\\.txt)",
+		  headers: [
+			{
+			  key: "Vercel-CDN-Cache-Control",
+			  value: "public, s-maxage=86400, stale-while-revalidate=604800",
+			},
+			{
+			  key: "Cache-Control",
+			  value: "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+			},
+		  ],
+		},
+	  ];
+	},
   };
   
   export default nextConfig;

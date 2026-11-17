@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site";
 
 const baseUrl = siteConfig.url;
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Hardest Exam Topics & Common Mistakes — Empirical Insights",

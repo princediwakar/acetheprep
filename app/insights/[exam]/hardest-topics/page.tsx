@@ -57,7 +57,7 @@ interface PageProps {
   params: Promise<{ exam: string }>;
 }
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const taxonomy = taxonomyRaw as unknown as Record<string, unknown>;
