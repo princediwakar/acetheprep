@@ -1,0 +1,57 @@
+# Path: supabase/config.toml
+# Isolated local Supabase stack configuration for gibbi-ai (AceThePrep)
+# Port block: 54520-54529, edge inspector: 8085 (avoids doxxy 5432x and physiohq 5442x)
+project_id = "gibbi-ai"
+
+[api]
+enabled = true
+port = 54521
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54522
+shadow_port = 54520
+major_version = 15
+
+[db.pooler]
+enabled = false
+port = 54529
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54523
+api_url = "http://127.0.0.1"
+
+[local_smtp]
+enabled = true
+port = 54524
+smtp_port = 54525
+pop3_port = 54526
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**", "http://127.0.0.1:3000/**"]
+jwt_expiry = 3600
+
+[edge_runtime]
+enabled = true
+policy = "oneshot"
+inspector_port = 8085
+
+[analytics]
+enabled = true
+port = 54527
+backend = "postgres"

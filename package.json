@@ -9,7 +9,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "generate:types": "supabase gen types typescript --project-id ppbiycqjoravxsyebmfs > types/supabase.ts.tmp && mv types/supabase.ts.tmp types/supabase.ts || echo 'Warning: supabase gen types failed (not logged in?), using existing types.'"
+    "supa": "bash scripts/supabase.sh",
+    "supa:sync-mcp": "bash scripts/sync-supabase-mcp.sh",
+    "generate:types": "bash scripts/supabase.sh gen types typescript --project-id ppbiycqjoravxsyebmfs > types/supabase.ts.tmp && mv types/supabase.ts.tmp types/supabase.ts || echo 'Warning: supabase gen types failed (missing scoped PAT in .env.supabase.local?), using existing types.'"
   },
   "dependencies": {
     "@dodopayments/nextjs": "^0.3.9",

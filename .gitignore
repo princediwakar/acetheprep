@@ -35,6 +35,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 .env.local
+!.env.supabase.example
 
 # vercel
 .vercel
@@ -45,6 +46,7 @@ next-env.d.ts
 
 # MCP configuration (contains sensitive tokens)
 .mcp.json
+.agents/plugins/supabase-project/mcp_config.json
 
 # IDE configuration
 .cursor/
