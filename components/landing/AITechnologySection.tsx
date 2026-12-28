@@ -1,43 +1,39 @@
 // Path: components/landing/AITechnologySection.tsx
-import { Cpu, Database, RotateCcw, Zap, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Target, RotateCcw, Clock, SearchCheck } from "lucide-react";
 
 export function AITechnologySection() {
-  const techPillars = [
+  const pillars = [
     {
-      icon: Cpu,
-      step: "01",
-      title: "Dual-LLM Generation Engine",
-      subtitle: "Zero hallucinations, verified exam formats",
+      icon: SearchCheck,
+      title: "Trap-by-Trap Mistake Forensics",
+      subtitle: "See why the wrong answer fooled you",
       description:
-        "We route question generation through DeepSeek and OpenAI with automated JSON schema validation. Every question adheres strictly to official test standards, question stems, and distractor patterns.",
-      tag: "DeepSeek + OpenAI",
+        "Most question banks just mark you wrong and print a textbook solution. We dissect the exact mental shortcut or misread behind the option you clicked so you stop falling for the same GMAT trap twice.",
+      tag: "Step 1 · Diagnose",
     },
     {
-      icon: Database,
-      step: "02",
-      title: "10-Year Exam Telemetry",
-      subtitle: "Frequency-weighted question distribution",
+      icon: Target,
+      title: "High-Yield Leak Prioritization",
+      subtitle: "Fix the 20% of topics costing 80% of your points",
       description:
-        "Instead of treating all topics equally, our engine weights practice sets based on a decade of official exam frequency data. You master the high-probability concepts that actually determine your percentile.",
-      tag: "Historical Frequency Modeling",
+        "Instead of grinding random questions for months, every practice session targets the highest-weight concepts and trap patterns currently capping your score.",
+      tag: "Step 2 · Focus",
     },
     {
       icon: RotateCcw,
-      step: "03",
-      title: "SM-2 Spaced Repetition",
-      subtitle: "Mathematically timed retention drills",
+      title: "SM-2 Spaced Retention Drills",
+      subtitle: "Lock every fix before exam day",
       description:
-        "Built on the proven SuperMemo SM-2 algorithm, AceThePrep tracks your interval ease factor. Missed questions reappear in 2-minute micro-drills right as your brain begins to forget them.",
-      tag: "Cognitive Memory Algorithm",
+        "Every question you miss enters your automated Mistake Vault and resurfaces in quick 2-minute micro-drills right before your memory starts to fade — no messy Excel error logs required.",
+      tag: "Step 3 · Retain",
     },
     {
-      icon: Zap,
-      step: "04",
-      title: "Server-First Architecture",
-      subtitle: "Sub-100ms response, 0ms perceived latency",
+      icon: Clock,
+      title: "Exam-Speed Pacing Practice",
+      subtitle: "Hold accuracy when the clock gets tight",
       description:
-        "Engineered with Next.js App Router and Server Components. Data mutations happen through secure Server Actions while client state updates optimistically, giving you an instantaneous, distraction-free flow.",
-      tag: "Next.js App Router",
+        "Train on the real section clock with clean, distraction-free question flows and review benchmarks so timing panic stops turning solvable questions into careless errors.",
+      tag: "Step 4 · Execute",
     },
   ];
 
@@ -47,22 +43,22 @@ export function AITechnologySection() {
         {/* Section Header */}
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3.5 py-1 text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
-            System Architecture
+            The 15-Minute Daily Loop
           </div>
 
           <h2 className="font-heading text-2xl sm:text-4xl font-normal tracking-tight text-foreground">
-            The technology behind AceThePrep.
+            One habit that actually moves your score.
           </h2>
 
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            How we combine large language models, cognitive memory algorithms, and modern web architecture
-            to deliver the fastest prep experience on the internet.
+            Detect the leak. Dissect why you fell for the trap. Lock the rule in 2-minute daily drills.
+            Re-test under real time pressure.
           </p>
         </div>
 
-        {/* 4 Tech Pillars Grid */}
+        {/* 4 Loop Pillars Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {techPillars.map((p) => {
+          {pillars.map((p) => {
             const Icon = p.icon;
             return (
               <div
@@ -91,11 +87,6 @@ export function AITechnologySection() {
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     {p.description}
                   </p>
-                </div>
-
-                <div className="pt-2 text-xs font-mono text-muted-foreground/80 flex items-center gap-1.5 border-t border-border/50">
-                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓</span>
-                  <span>Production verified in live application</span>
                 </div>
               </div>
             );

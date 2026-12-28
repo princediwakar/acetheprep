@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { renderMathContent } from "@/lib/quiz-utils";
 import { RichContentRenderer } from "@/components/ui/rich-content/RichContentRenderer";
 import { cn } from "@/lib/utils";
@@ -50,11 +51,23 @@ export function QuestionCard({
   distractorAnalysis,
   misconception,
   isAuthenticated = false,
-  isPeerChallenge = false,
-  initialSelectedOption = null,
+  isPeerChallenge: isPeerChallengeProp = false,
+  initialSelectedOption: initialSelectedOptionProp = null,
 }: QuestionCardProps) {
-  const [selectedOption, setSelectedOption] = useState<string | null>(initialSelectedOption);
-  const [hasAnswered, setHasAnswered] = useState<boolean>(Boolean(initialSelectedOption));
+  const searchParams = useSearchParams();
+  const rawAnswer = searchParams.get("answer")?.toUpperCase();
+  const querySelectedOption =
+    rawAnswer && options[rawAnswer] ? rawAnswer : null;
+  const resolvedInitialOption = initialSelectedOptionProp ?? querySelectedOption;
+  const isPeerChallenge =
+    isPeerChallengeProp || searchParams.get("ref") === "stump";
+
+  const [selectedOption, setSelectedOption] = useState<string | null>(
+    resolvedInitialOption
+  );
+  const [hasAnswered, setHasAnswered] = useState<boolean>(
+    Boolean(resolvedInitialOption)
+  );
 
   const handleSelect = (optionKey: string) => {
     if (hasAnswered) return;

@@ -11,6 +11,38 @@ const PROTECTED_PREFIXES = [
   "/admin",
 ];
 
+// Retired Indian exam verticals removed in Oct 2026 — return true HTTP 410 Gone
+// at the edge instead of letting Next.js stream HTTP 200 soft-404s.
+const RETIRED_EXACT_PATHS = new Set([
+  "/blog/jee-main-physics-formula-traps-revision-guide",
+  "/blog/physics-of-forgetting-jee-neet",
+]);
+
+const RETIRED_PREFIXES = [
+  "/practice/cat",
+  "/practice/clat",
+  "/practice/gate",
+  "/practice/jee-main",
+  "/practice/neet",
+  "/practice/upsc-cse",
+  "/practice/ca-foundation",
+  "/insights/cat",
+  "/insights/clat",
+  "/insights/gate",
+  "/insights/jee-main",
+  "/insights/neet",
+  "/insights/upsc-cse",
+  "/insights/ca-foundation",
+];
+
+function isRetiredPath(pathname: string): boolean {
+  const normalized = pathname.toLowerCase();
+  if (RETIRED_EXACT_PATHS.has(normalized)) return true;
+  return RETIRED_PREFIXES.some(
+    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
+  );
+}
+
 interface CookieToSet {
   name: string;
   value: string;
@@ -18,6 +50,20 @@ interface CookieToSet {
 }
 
 export async function proxy(request: NextRequest) {
+  if (isRetiredPath(request.nextUrl.pathname)) {
+    return new NextResponse(
+      "410 Gone — This exam track has been permanently retired. Browse active exam prep at https://www.acetheprep.com/practice",
+      {
+        status: 410,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "X-Robots-Tag": "noindex, follow",
+          "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+        },
+      }
+    );
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,
@@ -103,5 +149,36 @@ export const config = {
     "/create/:path*",
     "/session/:path*",
     "/edit/:path*",
+    "/admin/:path*",
+    "/practice/cat/:path*",
+    "/practice/cat",
+    "/practice/clat/:path*",
+    "/practice/clat",
+    "/practice/gate/:path*",
+    "/practice/gate",
+    "/practice/jee-main/:path*",
+    "/practice/jee-main",
+    "/practice/neet/:path*",
+    "/practice/neet",
+    "/practice/upsc-cse/:path*",
+    "/practice/upsc-cse",
+    "/practice/ca-foundation/:path*",
+    "/practice/ca-foundation",
+    "/insights/cat/:path*",
+    "/insights/cat",
+    "/insights/clat/:path*",
+    "/insights/clat",
+    "/insights/gate/:path*",
+    "/insights/gate",
+    "/insights/jee-main/:path*",
+    "/insights/jee-main",
+    "/insights/neet/:path*",
+    "/insights/neet",
+    "/insights/upsc-cse/:path*",
+    "/insights/upsc-cse",
+    "/insights/ca-foundation/:path*",
+    "/insights/ca-foundation",
+    "/blog/jee-main-physics-formula-traps-revision-guide",
+    "/blog/physics-of-forgetting-jee-neet",
   ],
 };

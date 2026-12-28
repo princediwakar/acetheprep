@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GmatFocusScoreCalculator } from "@/components/tools/GmatFocusScoreCalculator";
+import { CalculatorEmailCapture } from "@/components/tools/CalculatorEmailCapture";
 import {
   ToolBenchmarkChallenge,
   type ToolBenchmarkQuestion,
@@ -200,6 +201,8 @@ export default function GmatScoreCalculatorPage() {
           <div className="mb-6">
             <GmatFocusScoreCalculator />
           </div>
+
+          <CalculatorEmailCapture examName="GMAT Focus" />
 
           {/* Interactive Benchmark Onramp Challenge */}
           <ToolBenchmarkChallenge

@@ -6,6 +6,7 @@ import { Bookmark, Check, Sparkles, ArrowRight, ShieldCheck } from "lucide-react
 import { toast } from "sonner";
 import { saveQuestionToErrorLogAction } from "@/lib/actions/debate";
 import { signInWithGoogle } from "@/lib/supabase/auth";
+import { useUser } from "@/hooks/useUser";
 
 interface ErrorLogInboundCTAProps {
   questionId: string;
@@ -20,8 +21,10 @@ export function ErrorLogInboundCTA({
   examName,
   skillDomain,
   difficultyTier,
-  isAuthenticated = false,
+  isAuthenticated: isAuthenticatedProp,
 }: ErrorLogInboundCTAProps) {
+  const { user } = useUser();
+  const isAuthenticated = Boolean(isAuthenticatedProp || user);
   const [isSaving, setIsSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 

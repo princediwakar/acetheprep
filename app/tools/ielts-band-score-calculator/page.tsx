@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IeltsBandScoreCalculator } from "@/components/tools/IeltsBandScoreCalculator";
+import { CalculatorEmailCapture } from "@/components/tools/CalculatorEmailCapture";
 import StructuredData, {
   breadcrumbSchema,
   faqPageSchema,
@@ -15,9 +16,9 @@ import { Calculator, CheckCircle2, ChevronRight, BookOpen, Target, Sparkles } fr
 import type { WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "IELTS Band Score Calculator (2026) | Raw to Overall Band & CEFR",
+  title: "IELTS Band Score Calculator (2026): Raw Marks to Overall Band & Rounding",
   description:
-    "Free interactive IELTS Academic band score calculator. Calculate your exact Reading, Listening raw scores to band (0-9.0), overall band with official rounding rules, and CEFR level.",
+    "Convert IELTS Listening & Reading marks (/40) to exact band scores with official 0.25/0.75 round-up rules, overall band average, and CEFR level — free & instant.",
   keywords: [
     "IELTS band calculator",
     "IELTS raw score to band",
@@ -174,6 +175,8 @@ export default function IeltsBandScoreCalculatorPage() {
           <div className="mb-12">
             <IeltsBandScoreCalculator />
           </div>
+
+          <CalculatorEmailCapture examName="IELTS Academic" />
 
           {/* Raw Score to Band Concordance Table */}
           <div className="space-y-8 border-t border-border/80 pt-10">

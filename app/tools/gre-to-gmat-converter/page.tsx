@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GreToGmatConverter } from "@/components/tools/GreToGmatConverter";
+import { CalculatorEmailCapture } from "@/components/tools/CalculatorEmailCapture";
 import {
   ToolBenchmarkChallenge,
   type ToolBenchmarkQuestion,
@@ -19,9 +20,9 @@ import { ArrowLeftRight, ChevronRight, Award, BookOpen } from "lucide-react";
 import type { WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "GRE to GMAT Focus Score Converter (2026) | Concordance Calculator",
+  title: "GRE to GMAT Focus Converter (2026): Official Chart & Instant Score Tool",
   description:
-    "Convert your GRE Verbal and Quant scores (130-170) to an estimated GMAT Focus Edition composite score (205-805) and percentile using official business school concordance methodology.",
+    "Convert any GRE score (e.g., 325, 330, 332) to its GMAT Focus equivalent (205–805) and percentile instantly — plus see which exam favors your MBA profile.",
   keywords: [
     "GRE to GMAT converter",
     "GRE to GMAT Focus score conversion",
@@ -197,6 +198,8 @@ export default function GreToGmatConverterPage() {
           <div className="mb-6">
             <GreToGmatConverter />
           </div>
+
+          <CalculatorEmailCapture examName="GMAT Focus" />
 
           {/* Interactive Benchmark Onramp Challenge */}
           <ToolBenchmarkChallenge

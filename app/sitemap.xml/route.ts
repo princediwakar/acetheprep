@@ -5,34 +5,28 @@ import { siteConfig } from "@/config/site";
 const baseUrl = siteConfig.url;
 
 export async function GET() {
-  const lastModified = new Date().toISOString();
+  // Use truthful release dates rather than new Date().toISOString() on every crawl.
+  // Pruned sitemap-questions.xml (1,234 boilerplate leaves) and sitemap-quizzes.xml
+  // (175 off-topic/duplicate UGC leaves) to recover domain crawl quality.
+  const STATIC_LASTMOD = "2026-12-28";
 
-  // Create clean modular sitemap index XML
-  let xml = `<?xml version="1.0" encoding="UTF-8"?>
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>${baseUrl}/sitemap-static.xml</loc>
-    <lastmod>${lastModified}</lastmod>
+    <lastmod>${STATIC_LASTMOD}</lastmod>
   </sitemap>
   <sitemap>
     <loc>${baseUrl}/sitemap-blog.xml</loc>
-    <lastmod>${lastModified}</lastmod>
+    <lastmod>${STATIC_LASTMOD}</lastmod>
   </sitemap>
   <sitemap>
     <loc>${baseUrl}/sitemap-practice.xml</loc>
-    <lastmod>${lastModified}</lastmod>
+    <lastmod>${STATIC_LASTMOD}</lastmod>
   </sitemap>
   <sitemap>
     <loc>${baseUrl}/sitemap-insights.xml</loc>
-    <lastmod>${lastModified}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${baseUrl}/sitemap-questions.xml</loc>
-    <lastmod>${lastModified}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>${baseUrl}/sitemap-quizzes.xml</loc>
-    <lastmod>${lastModified}</lastmod>
+    <lastmod>${STATIC_LASTMOD}</lastmod>
   </sitemap>
 </sitemapindex>`;
 

@@ -4,9 +4,9 @@ import type { BlogPost } from "./blog-data";
 export const STUDENT_QUERY_BLOGS: BlogPost[] = [
   {
     slug: "gmat-focus-penalty-guessing-vs-leaving-blank",
-    title: "Is It Better to Guess or Leave Questions Blank on GMAT Focus? The Algorithm Decoded",
+    title: "GMAT Focus: Guess vs Leave Blank? (Exact Score Penalty Math)",
     description:
-      "A mathematical deconstruction of GMAC's item-response theory scoring penalty. Learn why leaving questions blank causes an exponential percentile collapse, how guessing preserves your score floor, and how to exploit the 3-question review window.",
+      "Leaving 3 questions blank costs 6–8 scaled points vs 1–2 for guessing. See the exact GMAT Focus penalty math + 90-second review-window protocol.",
     date: "2026-10-22",
     author: "AceThePrep Quant Psychometrics Lab",
     category: "Business Admissions",
@@ -88,9 +88,9 @@ Reading Comprehension passages with 3 to 4 attached items present high sunk-cost
   },
   {
     slug: "digital-sat-how-many-questions-wrong-for-1500",
-    title: "How Many Questions Can You Get Wrong on Digital SAT for a 1500+? Raw Scoring & Module Routing Decoded",
+    title: "How Many Wrong for a 1500 on Digital SAT? (2026 Error Budget)",
     description:
-      "A complete breakdown of College Board's multistage adaptive routing engine. Discover the exact raw error budget for a 1500+ score, the penalty weight of Module 1 vs Module 2 errors, and the 610-point score ceiling trap.",
+      "See the exact Digital SAT raw error budget for a 1500+, why Module 1 mistakes weigh 3× more than Module 2, and how to avoid the ~590 easy-module cap.",
     date: "2026-10-22",
     author: "AceThePrep SAT Psychometrics Lab",
     category: "College Admissions",
@@ -254,9 +254,9 @@ Unless a figure explicitly states "Drawn to scale" or displays right-angle symbo
   },
   {
     slug: "cfa-level-1-ethics-adjustment-and-mps-breakdown",
-    title: "Can You Fail Ethics and Still Pass CFA Level 1? The MPS & Ethics Bump Explained",
+    title: "Can You Fail Ethics & Still Pass CFA Level 1? MPS Bump Explained",
     description:
-      "A complete analysis of CFA Institute's Minimum Passing Score (MPS) methodology and the official Ethics Adjustment. Discover historical MPS bands, topic weight strategies, and borderline pass/fail scenarios.",
+      "Borderline CFA Level 1 score near 68–70% MPS? See how the official Ethics Adjustment turns near-passes into PASS or FAIL — with real topic scenarios.",
     date: "2026-10-22",
     author: "AceThePrep Financial Risk & Psychometrics Track",
     category: "Finance & Valuation",

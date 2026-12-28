@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import {
   ALL_BANK_ENTRIES,
@@ -10,15 +10,21 @@ import {
 } from "@/lib/data/banks";
 import { QuestionCard } from "@/components/debate/QuestionCard";
 import StructuredData, { breadcrumbSchema } from "@/components/seo/StructuredData";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { examToSlug, subjectToSlug, domainToSlug } from "@/lib/slugs";
+import { siteConfig } from "@/config/site";
 
 interface PageProps {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ answer?: string; ref?: string }>;
 }
 
 export const revalidate = 86400;
+
+function toPlainSnippet(text: string, maxLen: number): string {
+  const cleaned = text.replace(/\s+/g, " ").replace(/[$\\*_#`]+/g, "").trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  return cleaned.slice(0, maxLen - 1).trimEnd() + "…";
+}
 
 export async function generateStaticParams() {
   return ALL_BANK_ENTRIES.map((entry) => ({
@@ -96,29 +102,42 @@ async function findQuestion(id: string): Promise<QuestionRecord | null> {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const question = await findQuestion(id);
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://acetheprep.com";
+  const baseUrl = siteConfig.url;
 
   if (!question) {
     return {
-      title: "Question Trap Debate | AceThePrep",
-      description: "Dissect standardized exam distractor traps and view community cognitive analysis.",
+      title: "Question Trap Dissection | AceThePrep",
+      description: "Dissect standardized exam distractor traps and view cognitive analysis.",
+      robots: { index: false, follow: true },
     };
   }
 
-  const title = `[${question.exam_name}] ${question.skill_domain} Trap Dissection | AceThePrep`;
-  const description = `Live peer poll and Socratic distractor analysis for ${question.exam_name} (${question.skill_domain}). Unpack the examiner's trap and master your cognitive blind spot.`;
+  const stemSnippet = toPlainSnippet(question.question_text, 56);
+  const title = `${question.exam_name} ${question.skill_domain}: ${stemSnippet}`;
+  const description = `${question.exam_name} ${question.skill_domain} practice question with step-by-step trap breakdown: ${toPlainSnippet(question.question_text, 120)}`;
+  const canonicalUrl = `${baseUrl}/q/${id}`;
+  const ogImageUrl = `${baseUrl}/api/og/result-card?exam=${encodeURIComponent(question.exam_name)}&domain=${encodeURIComponent(question.skill_domain)}`;
 
   return {
     title,
     description,
+    // Keep individual question pages shareable & link-following, but out of Google's
+    // index while the domain recovers from Nov 2026 index bloat / quality suppression.
+    robots: {
+      index: false,
+      follow: true,
+    },
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title,
       description,
-      url: `${baseUrl}/q/${id}`,
+      url: canonicalUrl,
       type: "article",
       images: [
         {
-          url: `${baseUrl}/og/result-card?exam=${encodeURIComponent(question.exam_name)}&domain=${encodeURIComponent(question.skill_domain)}`,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: `${question.exam_name} ${question.skill_domain} Trap`,
@@ -129,32 +148,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary_large_image",
       title,
       description,
+      images: [ogImageUrl],
     },
   };
 }
 
-export default async function QuestionPage({ params, searchParams }: PageProps) {
-  const [{ id }, queryParams] = await Promise.all([
-    params,
-    searchParams ? searchParams : Promise.resolve({} as { answer?: string; ref?: string }),
-  ]);
+export default async function QuestionPage({ params }: PageProps) {
+  const { id } = await params;
   const question = await findQuestion(id);
 
   if (!question) {
     notFound();
   }
 
-  const rawAnswer = queryParams?.answer?.toUpperCase();
-  const initialSelectedOption = rawAnswer && question.options[rawAnswer] ? rawAnswer : null;
-  const isPeerChallenge = queryParams?.ref === "stump";
-
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const isAuthenticated = Boolean(user);
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://acetheprep.com";
+  // Do not read cookies or searchParams during SSR here — both opt out of SSG/ISR
+  // across 1,200+ static question pages. Auth & URL challenge params resolve
+  // client-side via useUser() and useSearchParams().
+  const baseUrl = siteConfig.url;
 
   const questionSchema = {
     "@context": "https://schema.org",
@@ -209,11 +219,11 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
       <header className="border-b border-border/80 bg-background/95 backdrop-blur-sm sticky top-0 z-30">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
           <Link
-            href={isAuthenticated ? "/home" : `/practice/${examSlug}/${subjectSlug}/${domainSlug}`}
+            href={`/practice/${examSlug}/${subjectSlug}/${domainSlug}`}
             className="flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>{isAuthenticated ? "Back to Dashboard" : `Explore ${question.exam_name} Drills`}</span>
+            <span>Explore {question.exam_name} Drills</span>
           </Link>
 
           <Link href="/" className="flex items-center gap-1.5 font-bold text-sm tracking-tight">
@@ -235,23 +245,22 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
 
       {/* Main Question Stage */}
       <main className="max-w-3xl mx-auto px-4 py-8 sm:py-12">
-        <QuestionCard
-          questionId={question.id}
-          examName={question.exam_name}
-          subject={question.subject}
-          skillDomain={question.skill_domain}
-          difficultyTier={question.difficulty_tier}
-          questionText={question.question_text}
-          passage={question.passage}
-          options={question.options}
-          correctOption={question.correct_option}
-          explanation={question.explanation}
-          distractorAnalysis={question.distractor_analysis}
-          misconception={question.misconception}
-          isAuthenticated={isAuthenticated}
-          isPeerChallenge={isPeerChallenge}
-          initialSelectedOption={initialSelectedOption}
-        />
+        <Suspense fallback={<div className="min-h-[320px] rounded-2xl border border-border/60 bg-card/50 animate-pulse" />}>
+          <QuestionCard
+            questionId={question.id}
+            examName={question.exam_name}
+            subject={question.subject}
+            skillDomain={question.skill_domain}
+            difficultyTier={question.difficulty_tier}
+            questionText={question.question_text}
+            passage={question.passage}
+            options={question.options}
+            correctOption={question.correct_option}
+            explanation={question.explanation}
+            distractorAnalysis={question.distractor_analysis}
+            misconception={question.misconception}
+          />
+        </Suspense>
 
         {/* Cross-Link Bridge to Interactive Topic Practice */}
         <section className="mt-12 pt-8 border-t border-border/80 space-y-6">

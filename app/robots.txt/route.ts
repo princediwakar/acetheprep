@@ -54,27 +54,34 @@ User-agent: DataForSeoBot
 User-agent: ZoominfoBot
 Disallow: /
 
-# AI Model Training Crawlers (Direct them to LLM feeds; disallow deep dynamic question loops)
+# AI Model Training & Citation Crawlers (Allow curated hubs/guides/tools; exclude thin /q/ & UGC /quiz/ leaves)
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
+Allow: /practice/
+Allow: /tools/
+Allow: /compare/
+Allow: /insights/
 Allow: /blog/
 Allow: /pricing
+Allow: /predictor
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /api/knowledge/
 Disallow: /q/
 Disallow: /quiz/
-Disallow: /quizzes/
-Disallow: /practice/
+Disallow: /quizzes
 Disallow: /home/
 Disallow: /dashboard/
 Disallow: /session/
 Disallow: /setup
 Disallow: /history/
 Disallow: /edit/
+Disallow: /analytics/
+Disallow: /create
+Disallow: /admin/
 Disallow: /api/
 
 # OpenAI Real-Time Search & Perplexity (Search engines with attribution)

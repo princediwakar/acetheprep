@@ -46,10 +46,14 @@ export default function SiteFooter({ className }: React.HTMLAttributes<HTMLEleme
       items: [
         { title: "GMAT Focus Calculator", href: "/tools/gmat-focus-score-calculator" },
         { title: "GRE to GMAT Converter", href: "/tools/gre-to-gmat-converter" },
+        { title: "Digital SAT Calculator", href: "/tools/digital-sat-score-calculator" },
+        { title: "CFA Level 1 Calculator", href: "/tools/cfa-level-1-score-calculator" },
+        { title: "IELTS Band Calculator", href: "/tools/ielts-band-score-calculator" },
+        { title: "TOEFL to IELTS Converter", href: "/tools/toefl-to-ielts-converter" },
         { title: "GMAT Focus vs GRE", href: "/compare/gmat-focus-vs-gre" },
+        { title: "IELTS vs TOEFL", href: "/compare/ielts-vs-toefl" },
         { title: "Percentile Predictor", href: "/predictor" },
         { title: "All Free Tools", href: "/tools" },
-        { title: "All Comparisons", href: "/compare" },
       ],
     },
     {
@@ -92,9 +96,9 @@ export default function SiteFooter({ className }: React.HTMLAttributes<HTMLEleme
               Adaptive practice platform built for competitive exams. Master common mistakes, build timed recall, and retain concepts with smart review intervals.
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <span>100% Free</span>
+              <span>Free Diagnostic</span>
               <span>•</span>
-              <span>Zero Guesswork</span>
+              <span>Pro Cure Available</span>
             </div>
           </div>
         </div>

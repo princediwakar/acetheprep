@@ -144,9 +144,9 @@ By tackling global macro tasks (Matching Headings) first, you map the passage to
   },
   {
     slug: "digital-sat-math-desmos-and-algebra-traps",
-    title: "The 5 Desmos Optimization & Extraneous Root Traps in Digital SAT Math",
+    title: "5 Digital SAT Math Desmos Traps Costing Students 50+ Points",
     description:
-      "A psychometric deconstruction of College Board Module 2 Hard Math traps. Learn to spot extraneous radical roots, infinite-solution constants, and Desmos slider blind spots.",
+      "Using Desmos wrong triggers College Board's most common Module 2 traps. Spot extraneous roots, infinite-solution constants, and slider blind spots fast.",
     date: "2026-10-21",
     author: "AceThePrep US Admissions Track",
     category: "College Admissions",
@@ -482,9 +482,9 @@ This psychometric deconstruction references empirical standards from:
   },
   {
     slug: "cfa-level-1-financial-statement-duration-traps",
-    title: "The 5 High-Yield Traps in CFA Level 1: DuPont Decompositions, Lease Capitalization & Duration",
+    title: "5 CFA Level 1 FSA & Fixed Income Traps (DuPont, Leases, Duration)",
     description:
-      "A first-principles engineering teardown of CFA Institute curriculum traps. Master the 5-step DuPont tax burden inversion, IFRS vs US GAAP operating lease distortions, and effective duration vs modified duration convexity adjustments.",
+      "Avoid the #1 CFA Level 1 exam mistakes: 5-way DuPont tax burden inversions, IFRS vs GAAP lease distortions, and modified vs effective duration on callable bonds.",
     date: "2026-10-21",
     author: "AceThePrep Finance Faculty",
     category: "Financial Analysis",
@@ -810,9 +810,9 @@ ETS routinely provides:
   },
   {
     slug: "gmat-focus-critical-reasoning-assumption-traps",
-    title: "GMAT Focus Critical Reasoning: The 4 Assumption vs. Inference Distractor Traps",
+    title: "GMAT Focus Critical Reasoning: Assumption vs Inference (4 Traps)",
     description:
-      "A psychometric teardown of GMAC Critical Reasoning items. Master the Negation Test for necessary assumptions, eliminate causal sequence distractors, and separate inference from speculation.",
+      "Stop confusing necessary assumptions with inferences on GMAT Focus CR. Use the Negation Test + 4 real trap patterns to raise Verbal accuracy fast.",
     date: "2026-10-21",
     author: "AceThePrep Global MBA Track",
     category: "Management Admissions",
@@ -1214,9 +1214,9 @@ Admissions offices calibrate minimum cutoffs using the following official concor
   },
   {
     slug: "cfa-level-1-formula-sheet-and-high-yield-topic-weights",
-    title: "CFA Level 1 (2026): Official Topic Weights, High-Yield Formulas & 300-Hour Study Blueprint",
+    title: "CFA Level 1 Formula Sheet & 2026 Topic Weights (Free Guide)",
     description:
-      "The essential CFA Level 1 exam blueprint. Discover the official 2026 topic weightages (Ethics 15-20%, FSA 11-14%, Fixed Income 11-14%), core quantitative and valuation formulas, Minimum Passing Score (MPS) mechanics, and the optimal study sequencing order.",
+      "Exact 2026 CFA Level 1 weights (Ethics 15–20%, FSA/Equity/FI 11–14%), must-know exam-day formulas, and the highest-ROI order to tackle your 300 study hours.",
     date: "2026-10-21",
     author: "AceThePrep Finance Curriculum Group",
     category: "Finance & Professional",
@@ -1371,9 +1371,9 @@ PHASE 4: THE ETHICS & MOCK SPRINTS (Hours 241 - 300)
   },
   {
     slug: "digital-sat-score-calculator-and-module-2-routing",
-    title: "How Digital SAT Scoring Actually Works: Module 2 Routing, Score Caps & Desmos Shortcuts",
+    title: "Digital SAT Module 2 Routing & Score Cap Explained (2026)",
     description:
-      "A psychometric deep dive into the College Board multistage adaptive testing (MST) algorithm. Learn how Module 1 accuracy dictates the easy vs hard Module 2, why routing to the easy module caps your score at ~590, and the 7 essential Desmos regression tricks.",
+      "Miss too many in Module 1 and your Digital SAT score caps near ~590. See exact hard-vs-easy routing rules, score impact, and 7 Desmos shortcuts to unlock 700+.",
     date: "2026-10-21",
     author: "AceThePrep Cognitive Engineering",
     category: "College Admissions",

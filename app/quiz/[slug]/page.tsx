@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { Metadata } from "next";
 import { Quiz } from "@/types/quiz";
+import { siteConfig } from "@/config/site";
 import StructuredData, { practiceQuizSchema, breadcrumbSchema } from "@/components/seo/StructuredData";
 
 interface PageProps {
@@ -13,23 +14,27 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl = siteConfig.url;
 
   const quizId = extractIdFromSlug(slug);
   if (!quizId) {
     return {
       title: "Quiz Not Found",
       description: "Invalid quiz URL",
+      robots: { index: false, follow: false },
     };
   }
 
   try {
-    const supabase = await createClient();
-    const { data: quiz, error } = await supabase
+    // Only read metadata for public, ready quizzes via service client so we
+    // never leak private user quizzes or burn session cookies on metadata.
+    const { data: quiz, error } = await supabaseAdmin
       .from("quizzes")
-      .select("*")
+      .select("title, description, topic, subject, difficulty, is_public, status")
       .eq("quiz_id", quizId)
-      .single();
+      .eq("is_public", true)
+      .eq("status", "ready")
+      .maybeSingle();
 
     if (error) {
       console.error("Error fetching quiz for metadata:", error);
@@ -38,16 +43,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     if (!quiz) {
       return {
-        title: "Quiz Not Found",
-        description: "The requested quiz could not be found",
+        title: "Practice Quiz | AceThePrep",
+        description: "Practice quiz on AceThePrep.",
+        robots: { index: false, follow: false },
       };
     }
 
     const ogImageUrl = `${baseUrl}/api/og?type=quiz&title=${encodeURIComponent(
       quiz.title
     )}&topic=${encodeURIComponent(quiz.topic || "General")}`;
-
-    const isIndexable = Boolean(quiz.is_public && quiz.status === "ready");
 
     return {
       title: `${quiz.title} | AceThePrep Practice Test`,
@@ -62,15 +66,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         "practice questions",
         "knowledge test",
       ].filter(Boolean) as string[],
-      robots: isIndexable
-        ? {
-            index: true,
-            follow: true,
-          }
-        : {
-            index: false,
-            follow: false,
-          },
+      // Keep shared UGC quizzes accessible and link-following, but out of Google's
+      // index to prevent thin/off-topic/duplicate quiz crawl dilution.
+      robots: {
+        index: false,
+        follow: true,
+      },
       alternates: {
         canonical: `${baseUrl}/quiz/${slug}`,
       },
@@ -244,7 +245,7 @@ export default async function QuizPage({ params }: PageProps) {
     };
 
     const isCreator = user?.id === quiz.creator_id;
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://acetheprep.com";
+    const baseUrl = siteConfig.url;
 
     const quizUrl = `${baseUrl}/quiz/${slug}`;
     const quizSchema = quiz.is_public && quiz.questions.length > 0

@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CfaLevel1ScoreCalculator } from "@/components/tools/CfaLevel1ScoreCalculator";
+import { CalculatorEmailCapture } from "@/components/tools/CalculatorEmailCapture";
 import StructuredData, {
   breadcrumbSchema,
   faqPageSchema,
@@ -15,9 +16,9 @@ import { Calculator, CheckCircle2, ChevronRight, BookOpen, Target, Sparkles } fr
 import type { WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "CFA Level 1 Score Calculator (2026) | Minimum Passing Score (MPS) Estimator",
+  title: "CFA Level 1 Score Calculator: Check Your Pass Odds vs 69% MPS (2026)",
   description:
-    "Free interactive CFA Level 1 score calculator. Calculate your weighted overall exam percentage across the 10 syllabus topics and estimate your pass/fail probability vs the ~69% MPS threshold.",
+    "Did you pass CFA Level 1? Enter your 10 topic scores to compute your exact weighted percentage, Ethics Adjustment risk, and pass odds against the ~69% MPS — free & instant.",
   keywords: [
     "CFA Level 1 score calculator",
     "CFA MPS estimator",
@@ -174,6 +175,8 @@ export default function CfaLevel1ScoreCalculatorPage() {
           <div className="mb-12">
             <CfaLevel1ScoreCalculator />
           </div>
+
+          <CalculatorEmailCapture examName="CFA Level 1" />
 
           {/* CFA Level 1 Topic Weights Reference Table */}
           <div className="space-y-8 border-t border-border/80 pt-10">

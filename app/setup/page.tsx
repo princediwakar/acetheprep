@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SetupForm } from "@/components/tutor/SetupForm";
 import type { SetupFormPrefill } from "@/components/tutor/SetupForm";
 import { SignInButton } from "@/components/SignInButton";
+import { MagicLinkForm } from "@/components/auth/MagicLinkForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Metadata } from "next";
@@ -143,10 +144,18 @@ async function SetupPageContent({
               returnUrl={returnUrl}
               className="w-full py-6 text-base font-semibold shadow-md cursor-pointer"
             />
+            <div className="relative flex items-center py-1">
+              <div className="flex-grow border-t border-border/70" />
+              <span className="mx-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                or sign in with email
+              </span>
+              <div className="flex-grow border-t border-border/70" />
+            </div>
+            <MagicLinkForm returnUrl={returnUrl} />
             <div className="grid grid-cols-2 gap-2 pt-2 text-[11px] text-muted-foreground border-t border-border/60">
               <span className="flex items-center justify-center gap-1">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
-                100% Free Setup
+                Free 5-Min Diagnostic
               </span>
               <span className="flex items-center justify-center gap-1">
                 <Zap className="h-3.5 w-3.5 text-amber-500" />

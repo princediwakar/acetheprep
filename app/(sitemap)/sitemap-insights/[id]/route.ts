@@ -21,7 +21,7 @@ interface SitemapEntry {
 
 function getAllInsightsEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [];
-  const lastModified = new Date().toISOString();
+  const lastModified = "2026-12-28";
 
   // Top-level insights landing page
   entries.push({
@@ -42,9 +42,19 @@ function getAllInsightsEntries(): SitemapEntry[] {
     const examSlug = examToSlug(exam);
 
     entries.push({
+      url: `/insights/${examSlug}`,
+      lastModified,
+      priority: 0.8,
+    });
+    entries.push({
       url: `/insights/${examSlug}/hardest-topics`,
       lastModified,
       priority: 0.8,
+    });
+    entries.push({
+      url: `/insights/${examSlug}/most-failed-concepts`,
+      lastModified,
+      priority: 0.75,
     });
   }
 

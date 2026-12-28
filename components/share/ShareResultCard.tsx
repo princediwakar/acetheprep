@@ -51,11 +51,11 @@ export function ShareResultCard({
   const examSlug = getExamSlug(examName);
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
-      {/* Challenger Benchmark Bar - Clean, dignified, no alarmist red glows */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 backdrop-blur-sm shadow-xl">
+      {/* Screenshot-Ready Score Leak Report Card */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5 sm:p-6 shadow-xl space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
               <Award className="w-5 h-5" />
             </div>
             <div>
@@ -64,24 +64,24 @@ export function ShareResultCard({
                   {examName}
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-                  Quiz Duel
+                  Score Leak Report
                 </span>
               </div>
               <h1 className="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Peer Challenge Drill
+                Diagnostic Readiness Snapshot
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 bg-slate-800/50 border border-slate-700/60 rounded-xl px-4 py-2.5 self-start sm:self-auto">
+          <div className="flex items-center gap-4 bg-slate-900 border border-slate-700/70 rounded-xl px-4 py-2.5 self-start sm:self-auto">
             <div className="text-right">
-              <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
-                Benchmark To Beat
+              <p className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                Accuracy Score
               </p>
-              <p className="text-lg font-bold text-white leading-tight">
-                {score} / {total}{" "}
+              <p className="text-xl font-bold text-white leading-tight font-mono">
+                {pct}%{" "}
                 <span className="text-xs font-normal text-slate-400">
-                  ({pct}%)
+                  ({score}/{total})
                 </span>
               </p>
             </div>
@@ -89,6 +89,43 @@ export function ShareResultCard({
               <Target className="w-5 h-5" />
             </div>
           </div>
+        </div>
+
+        {/* Leak / Delta Summary Rows (Cleanly screenshottable for r/GMAT & study groups) */}
+        {masteryDelta && masteryDelta.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-800/90">
+            {masteryDelta.slice(0, 3).map((item) => {
+              const delta = Math.round((item.after - item.before) * 100);
+              const afterPct = Math.round(item.after * 100);
+              return (
+                <div
+                  key={item.domain}
+                  className="rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 space-y-1"
+                >
+                  <p className="text-[11px] text-slate-400 truncate">{item.domain}</p>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-bold text-white font-mono">{afterPct}%</span>
+                    <span
+                      className={`text-[11px] font-mono font-semibold ${
+                        delta > 0
+                          ? "text-emerald-400"
+                          : delta < 0
+                          ? "text-rose-400"
+                          : "text-slate-400"
+                      }`}
+                    >
+                      {delta > 0 ? `+${delta}%` : `${delta}%`}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="flex items-center justify-between pt-2 border-t border-slate-800/70 text-[10px] font-mono text-slate-500">
+          <span>acetheprep.com · Trap Forensics Report</span>
+          <span>Try the exact questions below</span>
         </div>
       </div>
 

@@ -32,7 +32,7 @@ export async function GET() {
     { url: "/terms", changeFrequency: "yearly", priority: 0.3 },
   ];
 
-  const lastModified = new Date().toISOString();
+  const lastModified = "2026-12-28";
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

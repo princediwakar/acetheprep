@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DigitalSatScoreCalculator } from "@/components/tools/DigitalSatScoreCalculator";
+import { CalculatorEmailCapture } from "@/components/tools/CalculatorEmailCapture";
 import StructuredData, {
   breadcrumbSchema,
   faqPageSchema,
@@ -15,9 +16,9 @@ import { Calculator, CheckCircle2, ChevronRight, BookOpen, Target, Sparkles } fr
 import type { WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "Digital SAT Score Calculator (2026) | Raw to Scaled 1600 & Percentile",
+  title: "Digital SAT Score Calculator (2026): Raw Score to 400–1600 + Routing",
   description:
-    "Free interactive Digital SAT score calculator. Calculate your exact Reading & Writing (200-800), Math (200-800), and composite score (400-1600) with multistage adaptive module routing simulation.",
+    "How many wrong is a 1500? Slide your Module 1 & Module 2 scores to get your exact Digital SAT score (400–1600), percentile, and hard-vs-easy routing cap.",
   keywords: [
     "Digital SAT score calculator",
     "Digital SAT raw to scaled converter",
@@ -174,6 +175,8 @@ export default function DigitalSatScoreCalculatorPage() {
           <div className="mb-12">
             <DigitalSatScoreCalculator />
           </div>
+
+          <CalculatorEmailCapture examName="SAT" />
 
           {/* Structured Guidance & Conversion Table */}
           <div className="space-y-8 border-t border-border/80 pt-10">

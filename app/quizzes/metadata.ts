@@ -1,15 +1,16 @@
 // app/quizzes/metadata.ts
 import { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://acetheprep.com";
+const baseUrl = siteConfig.url;
 const ogImageUrl = `${baseUrl}/api/og?type=home`;
 
 export const metadata: Metadata = {
-  title: "Public Practice Quizzes & Subject Mock Tests | AceThePrep",
+  title: "Public Practice Quizzes & Subject Tests | AceThePrep",
   description:
-    "Explore community-shared and AI-curated practice quizzes across competitive exams, quantitative reasoning, verbal ability, and data insights.",
+    "Explore community-shared practice quizzes across GMAT Focus, SAT, GRE, CFA, IELTS, and TOEFL with instant explanations.",
   robots: {
-    index: true,
+    index: false,
     follow: true,
   },
   alternates: {

@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ToeflToIeltsConverter } from "@/components/tools/ToeflToIeltsConverter";
+import { CalculatorEmailCapture } from "@/components/tools/CalculatorEmailCapture";
 import StructuredData, {
   breadcrumbSchema,
   faqPageSchema,
@@ -15,9 +16,9 @@ import { ArrowLeftRight, CheckCircle2, ChevronRight, BookOpen, Target, Sparkles 
 import type { WithContext } from "schema-dts";
 
 export const metadata: Metadata = {
-  title: "TOEFL to IELTS Score Converter (2026) | Concordance Chart & Bands",
+  title: "TOEFL to IELTS Converter (2026): Instant Band Chart (e.g. 100, 105 → Band)",
   description:
-    "Free interactive TOEFL iBT to IELTS score converter. Convert TOEFL composite (0-120) and section scores to official IELTS Academic bands (0-9.0) using verified ETS research.",
+    "Convert any TOEFL iBT score (0–120) to its exact IELTS Academic band (0–9.0) using ETS concordance data — see 95, 100, 105, and 110 equivalents in seconds.",
   keywords: [
     "TOEFL to IELTS converter",
     "TOEFL iBT to IELTS score chart",
@@ -174,6 +175,8 @@ export default function ToeflToIeltsConverterPage() {
           <div className="mb-12">
             <ToeflToIeltsConverter />
           </div>
+
+          <CalculatorEmailCapture examName="TOEFL iBT" />
 
           {/* Concordance Grid */}
           <div className="space-y-8 border-t border-border/80 pt-10">
