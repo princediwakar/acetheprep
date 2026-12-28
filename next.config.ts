@@ -18,6 +18,21 @@ const nextConfig = {
 		  destination: "/home",
 		  permanent: true,
 		},
+		{
+		  source: "/practice/digital-sat",
+		  destination: "/practice/sat",
+		  permanent: true,
+		},
+		{
+		  source: "/practice/digital-sat/:path*",
+		  destination: "/practice/sat/:path*",
+		  permanent: true,
+		},
+		{
+		  source: "/icon.ico",
+		  destination: "/favicon.ico",
+		  permanent: true,
+		},
 	  ];
 	},
 	async rewrites() {
@@ -97,6 +112,21 @@ const nextConfig = {
 			{
 			  key: "Cache-Control",
 			  value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+			},
+		  ],
+		},
+		{
+		  // Prevent Google/Bing from indexing plain-text markdown API duplicates
+		  // while keeping them readable for llms.txt & AI search retrieval bots.
+		  source: "/api/knowledge/:path*",
+		  headers: [
+			{
+			  key: "X-Robots-Tag",
+			  value: "noindex, follow",
+			},
+			{
+			  key: "Vercel-CDN-Cache-Control",
+			  value: "public, s-maxage=86400, stale-while-revalidate=604800",
 			},
 		  ],
 		},

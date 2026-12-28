@@ -26,7 +26,6 @@ Allow: /q/
 Allow: /privacy
 Allow: /terms
 Allow: /api/og
-Allow: /api/knowledge/
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /home/

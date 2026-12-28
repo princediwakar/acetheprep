@@ -10,11 +10,6 @@ export const websiteSchema = {
   name: `${siteConfig.name} - Cognitive Science Exam Prep`,
   url: baseUrl,
   description: siteConfig.description,
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${baseUrl}/practice?search={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
 } as WithContext<WebSite>;
 
 export const organizationSchema: WithContext<Organization> = {

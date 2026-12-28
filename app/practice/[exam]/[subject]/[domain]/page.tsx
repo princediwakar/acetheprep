@@ -132,6 +132,25 @@ export async function generateStaticParams() {
   }));
 }
 
+const MIN_DIRECT_QUESTIONS_FOR_INDEX = 3;
+
+function countDirectDomainQuestions(examName: string, domainName: string): number {
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normExam = norm(examName);
+  const normDomain = norm(domainName);
+  let count = 0;
+  for (const q of ALL_BANKS) {
+    const qExam = norm(q.exam_name);
+    const qDomain = norm(q.skill_domain);
+    const examMatch =
+      qExam === normExam || qExam.includes(normExam) || normExam.includes(qExam);
+    const domainMatch =
+      qDomain === normDomain || qDomain.includes(normDomain) || normDomain.includes(qDomain);
+    if (examMatch && domainMatch) count++;
+  }
+  return count;
+}
+
 // ---- generateMetadata ----
 
 export async function generateMetadata({
@@ -144,20 +163,22 @@ export async function generateMetadata({
   const subjectName = resolution.canonicalSubject;
   const domainName = resolution.canonicalDomain;
 
+  const directCount = countDirectDomainQuestions(examName, domainName);
+  const isIndexable = directCount >= MIN_DIRECT_QUESTIONS_FOR_INDEX;
+
   const title = `${domainName} Practice Questions (${examName})`;
-  const description = `Free ${domainName} practice questions for ${examName} ${subjectName}. AI-generated diagnostic questions with cognitive-science distractor analysis. Test your retention now.`;
+  const description = `Free ${domainName} practice questions for ${examName} ${subjectName} with step-by-step solutions and distractor trap breakdowns.`;
 
   const canonicalUrl = `${baseUrl}${resolution.canonicalPath}`;
-  const markdownUrl = `${baseUrl}/api/knowledge/${examToSlug(examName)}/${subjectToSlug(subjectName)}/${domainToSlug(domainName)}`;
 
   return {
     title,
     description,
+    robots: isIndexable
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
       canonical: canonicalUrl,
-      types: {
-        "text/markdown": markdownUrl,
-      },
     },
     openGraph: {
       title,

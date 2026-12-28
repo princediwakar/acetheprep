@@ -2,7 +2,27 @@
 
 import { getAllTaxonomyEntries, examToSlug, subjectToSlug, GLOBAL_EXAM_PRIORITY } from "@/lib/slugs";
 import { siteConfig } from "@/config/site";
+import { ALL_BANKS } from "@/lib/data/banks";
 import taxonomyRaw from "@/lib/taxonomies.json";
+
+const MIN_DIRECT_QUESTIONS_FOR_INDEX = 3;
+
+function countDirectDomainQuestions(examName: string, domainName: string): number {
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normExam = norm(examName);
+  const normDomain = norm(domainName);
+  let count = 0;
+  for (const q of ALL_BANKS) {
+    const qExam = norm(q.exam_name);
+    const qDomain = norm(q.skill_domain);
+    const examMatch =
+      qExam === normExam || qExam.includes(normExam) || normExam.includes(qExam);
+    const domainMatch =
+      qDomain === normDomain || qDomain.includes(normDomain) || normDomain.includes(qDomain);
+    if (examMatch && domainMatch) count++;
+  }
+  return count;
+}
 
 const baseUrl = siteConfig.url;
 const entriesPerSitemap = 50000;
@@ -82,9 +102,13 @@ export async function GET(
     }
   }
 
-  // 3. Domain Leaf Pages
+  // 3. Domain Leaf Pages — only submit domains with >= 3 unique direct questions
+  // (exclude 76 thin/fallback clone pages that dilute sitewide index trust).
   const entries = getAllTaxonomyEntries();
   for (const entry of entries) {
+    if (countDirectDomainQuestions(entry.exam, entry.domain) < MIN_DIRECT_QUESTIONS_FOR_INDEX) {
+      continue;
+    }
     allUrls.push({
       loc: `${baseUrl}/practice/${entry.examSlug}/${entry.subjectSlug}/${entry.domainSlug}`,
       priority: 0.8,

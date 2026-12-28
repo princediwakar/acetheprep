@@ -41,20 +41,12 @@ function getAllInsightsEntries(): SitemapEntry[] {
   for (const exam of examKeys) {
     const examSlug = examToSlug(exam);
 
-    entries.push({
-      url: `/insights/${examSlug}`,
-      lastModified,
-      priority: 0.8,
-    });
+    // Only emit canonical 200 content pages; /insights/[exam] and
+    // /insights/[exam]/most-failed-concepts both 308-redirect to hardest-topics.
     entries.push({
       url: `/insights/${examSlug}/hardest-topics`,
       lastModified,
       priority: 0.8,
-    });
-    entries.push({
-      url: `/insights/${examSlug}/most-failed-concepts`,
-      lastModified,
-      priority: 0.75,
     });
   }
 

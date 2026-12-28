@@ -16,6 +16,7 @@ const PROTECTED_PREFIXES = [
 const RETIRED_EXACT_PATHS = new Set([
   "/blog/jee-main-physics-formula-traps-revision-guide",
   "/blog/physics-of-forgetting-jee-neet",
+  "/blog/cat-quantitative-aptitude-speed-and-remainder-traps",
 ]);
 
 const RETIRED_PREFIXES = [
@@ -33,6 +34,13 @@ const RETIRED_PREFIXES = [
   "/insights/neet",
   "/insights/upsc-cse",
   "/insights/ca-foundation",
+  "/api/knowledge/cat",
+  "/api/knowledge/clat",
+  "/api/knowledge/gate",
+  "/api/knowledge/jee-main",
+  "/api/knowledge/neet",
+  "/api/knowledge/upsc-cse",
+  "/api/knowledge/ca-foundation",
 ];
 
 function isRetiredPath(pathname: string): boolean {
@@ -178,7 +186,15 @@ export const config = {
     "/insights/upsc-cse",
     "/insights/ca-foundation/:path*",
     "/insights/ca-foundation",
+    "/api/knowledge/cat/:path*",
+    "/api/knowledge/clat/:path*",
+    "/api/knowledge/gate/:path*",
+    "/api/knowledge/jee-main/:path*",
+    "/api/knowledge/neet/:path*",
+    "/api/knowledge/upsc-cse/:path*",
+    "/api/knowledge/ca-foundation/:path*",
     "/blog/jee-main-physics-formula-traps-revision-guide",
     "/blog/physics-of-forgetting-jee-neet",
+    "/blog/cat-quantitative-aptitude-speed-and-remainder-traps",
   ],
 };
